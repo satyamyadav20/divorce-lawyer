@@ -1,26 +1,94 @@
 @import "tailwindcss";
 
 :root {
+  /* Semantic Brand Colors */
+  --primary: #2563eb;       /* Legal Blue */
+  --primary-dark: #1e40af;
+  --primary-light: #eff6ff;
+
+  --secondary: #4f46e5;    /* Global Indigo */
+  --secondary-dark: #3730a3;
+  --secondary-light: #eef2ff;
+
+  --accent: #d97706;       /* Apex Amber/Gold */
+  --accent-dark: #b45309;
+  --accent-light: #fffbeb;
+
+  --success: #059669;      /* Success Emerald */
+  --danger: #e11d48;       /* Danger Rose */
+
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #0f172a;   /* Slate 900 */
+
+  --surface: #f8fafc;      /* Slate 50 */
+  --border: #e2e8f0;       /* Slate 200 */
+
+  /* Next.js defaults */
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
 }
 
 @theme inline {
+  --color-primary: var(--primary);
+  --color-primary-dark: var(--primary-dark);
+  --color-primary-light: var(--primary-light);
+
+  --color-secondary: var(--secondary);
+  --color-secondary-dark: var(--secondary-dark);
+  --color-secondary-light: var(--secondary-light);
+
+  --color-accent: var(--accent);
+  --color-accent-dark: var(--accent-dark);
+  --color-accent-light: var(--accent-light);
+
+  --color-success: var(--success);
+  --color-danger: var(--danger);
+
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-border: var(--border);
+
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    /* Dark mode variants if needed, for now keeping it clean/light for Legal trust */
   }
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+.glass-nav {
+  @apply sticky top-0 z-50 border-b bg-white;
+}
+
+.btn-primary {
+  @apply rounded-full bg-primary px-6 py-2.5 text-sm font-bold text-white transition-all hover:bg-primary-dark hover:shadow-lg active:scale-95 disabled:opacity-50;
+}
+
+.btn-elite {
+  @apply rounded-full bg-foreground px-6 py-2.5 text-sm font-bold text-white transition-all hover:bg-secondary hover:shadow-lg active:scale-95;
+}
+
+.card-premium {
+  @apply rounded-[2rem] border border-border bg-white p-8 shadow-sm transition-all hover:shadow-xl hover:border-primary/20;
+}
+
+.section-padding {
+  @apply py-24 px-6;
+}
+
+.heading-xl {
+  @apply text-5xl font-extrabold tracking-tight md:text-7xl leading-[1.1];
+}
+
+.heading-lg {
+  @apply text-4xl font-black md:text-5xl leading-tight;
 }
